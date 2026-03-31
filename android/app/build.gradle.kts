@@ -24,8 +24,8 @@ android {
         minSdk = 24
         targetSdk = 36
         multiDexEnabled = true
-        versionCode = 51
-        versionName = "3.0"
+        versionCode = 52
+        versionName = "4.0"
     }
 
     buildTypes {

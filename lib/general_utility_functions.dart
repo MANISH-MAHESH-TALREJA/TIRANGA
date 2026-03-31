@@ -7,7 +7,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart' hide ModalBottomSheetRoute;
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:cross_connectivity/cross_connectivity.dart';
-import 'package:giffy_dialog/giffy_dialog.dart';
+//import 'package:giffy_dialog/giffy_dialog.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:share_plus/share_plus.dart';
@@ -28,7 +28,7 @@ void showToast(String message)
   Toast.show(message, gravity: 0, backgroundColor: Constants.OrangeColor, webTexColor: Constants.GreenColor, duration: 4);
 }
 
-void failureFunction(BuildContext context, Widget refreshWidget)
+/*void failureFunction(BuildContext context, Widget refreshWidget)
 {
   showDialog(
       context: context,
@@ -121,6 +121,103 @@ void failureFunction(BuildContext context, Widget refreshWidget)
 
         ],
       )
+  );
+}*/
+
+
+void failureFunction(BuildContext context, Widget refreshWidget) {
+  showDialog(
+    context: context,
+    builder: (_) => AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      title: Column(
+        children: [
+          Image.asset(
+            "assets/images/indian_flag.gif",
+            height: 120,
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'REQUEST FAILED',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w600,
+              color: Constants.OrangeColor,
+            ),
+          ),
+        ],
+      ),
+      content: const Text(
+        'SOME ERROR OCCURRED. PLEASE TRY AGAIN',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Constants.GreenColor,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Constants.OrangeColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: const BorderSide(color: Constants.GreenColor),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => refreshWidget,
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.refresh, color: Colors.white),
+                label: const Text(
+                  "OK",
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Constants.OrangeColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: const BorderSide(color: Constants.GreenColor),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                },
+                icon: const Icon(Icons.cancel_outlined, color: Colors.white),
+                label: const Text(
+                  "CANCEL",
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
   );
 }
 
@@ -637,7 +734,7 @@ Future<bool> check() async
   }
 }
 
-
+/*
 Future<dynamic> celebrateAlert(BuildContext context)
 {
   return showDialog(
@@ -728,6 +825,106 @@ Future<dynamic> celebrateAlert(BuildContext context)
           )
         ],
       )
+  );
+}*/
+
+
+Future<dynamic> celebrateAlert(BuildContext context) {
+  return showDialog(
+    context: context,
+    builder: (_) => AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      title: Column(
+        children: [
+          Image.asset(
+            "assets/images/indian_flag.gif",
+            height: 120,
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'FOLLOW INSTRUCTIONS',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w600,
+              color: Constants.OrangeColor,
+            ),
+          ),
+        ],
+      ),
+      content: const Text(
+        'STAND STRAIGHT, SING ALOUD AND WITH A FEELING OF TRUE PATRIOT',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Constants.GreenColor,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Constants.OrangeColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: const BorderSide(color: Constants.GreenColor),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const Celebrate(),
+                    ),
+                  );
+                },
+                icon: const Icon(
+                  Icons.celebration_outlined,
+                  color: Colors.white,
+                ),
+                label: const Text(
+                  "CELEBRATE",
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Constants.OrangeColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: const BorderSide(color: Constants.GreenColor),
+                  ),
+                ),
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(
+                  Icons.info_outline,
+                  color: Colors.white,
+                ),
+                label: const Text(
+                  "BACK",
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
   );
 }
 

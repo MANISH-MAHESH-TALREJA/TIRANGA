@@ -3,7 +3,7 @@ description: "TIRANGA"
 publish_to: 'none'
 version: 1.0.0+1
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.11.4
 
 dependencies:
   flutter:
@@ -27,7 +27,7 @@ dependencies:
   flip_card: ^0.7.0
   better_player_plus: ^1.1.2
   animated_text_kit: ^4.3.0
-  giffy_dialog: ^2.3.0
+  # giffy_dialog: ^2.3.0
   cached_network_image: ^3.4.1
   http: ^1.5.0
   firebase_messaging: ^16.0.3
